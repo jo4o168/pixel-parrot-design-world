@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep mock records and mutations in `src/data`; UI must not seed or persist records, so the repository can later replace the data adapter with real services.
+- Use individual TanStack content routes and shared feature components under `src/components/cp`; keep shared navigation in the root shell for consistent navigation.
+- Demonstration login, upload, channel connections and PIX schedules are browser-only simulations; never imply that a payment or real integration occurred.

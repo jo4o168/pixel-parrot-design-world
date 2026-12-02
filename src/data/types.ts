@@ -33,6 +33,9 @@ export interface Evento {
 export interface Conta {
   id: string;
   fornecedorId: string;
+  empresaId?: string;
+  beneficiario?: string;
+  cnpj?: string;
   descricao: string;
   categoria: string;
   centroCusto: string;

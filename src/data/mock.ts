@@ -14,9 +14,9 @@ const rand = rng(42);
 const digitos = (n: number) => Array.from({ length: n }, () => Math.floor(rand() * 10)).join("");
 
 export const empresas: Empresa[] = [
-  { id: "e1", nome: "Padaria Pão de Ouro Ltda", cnpj: "23456789000112" },
-  { id: "e2", nome: "Ouro Café Expresso ME", cnpj: "34567890000123" },
-  { id: "e3", nome: "Theodoro & Filhos Comércio", cnpj: "45678901000134" },
+  { id: "e1", nome: "Padaria Pão de Ouro Ltda", cnpj: "23456789000199" },
+  { id: "e2", nome: "Ouro Café Expresso ME", cnpj: "34567890000199" },
+  { id: "e3", nome: "Theodoro & Filhos Comércio", cnpj: "45678901000199" },
 ];
 
 const ultimosMeses = (() => {
@@ -29,22 +29,22 @@ const ultimosMeses = (() => {
 const hist = (vals: number[]) => vals.map((valor, i) => ({ mes: ultimosMeses[i] ?? "", valor }));
 
 export const fornecedores: Fornecedor[] = [
-  { id: "f1", nome: "CPFL Paulista", razaoSocial: "Companhia Paulista de Força e Luz", cnpj: "33050196000188", categoria: "Energia", frequencia: "mensal", dominio: "cpfl.com.br", diaChegadaEsperado: 5, historico: hist([1182.4, 1240.9, 1311.37, 1298.1, 1402.55, 1487.32]) },
-  { id: "f2", nome: "Sabesp", razaoSocial: "Cia. de Saneamento Básico do Estado de SP", cnpj: "43776517000180", categoria: "Água", frequencia: "mensal", dominio: "sabesp.com.br", diaChegadaEsperado: 8, historico: hist([312.1, 298.44, 305.9, 321.07, 318.6, 334.18]) },
-  { id: "f3", nome: "Vivo Empresas", razaoSocial: "Telefônica Brasil S.A.", cnpj: "02558157000162", categoria: "Internet e telefone", frequencia: "mensal", dominio: "vivo.com.br", diaChegadaEsperado: 3, historico: hist([289.9, 289.9, 289.9, 289.9, 319.9, 319.9]) },
-  { id: "f4", nome: "Imobiliária Araújo", razaoSocial: "Araújo Administração de Imóveis Ltda", cnpj: "12874563000141", categoria: "Aluguel", frequencia: "mensal", dominio: "araujoimoveis.com.br", diaChegadaEsperado: 1, historico: hist([6800, 6800, 6800, 6800, 6800, 7140]) },
-  { id: "f5", nome: "Contábil Ribeiro", razaoSocial: "Ribeiro Assessoria Contábil S/S", cnpj: "19283746000155", categoria: "Contabilidade", frequencia: "mensal", dominio: "contabilribeiro.com.br", diaChegadaEsperado: 2, historico: hist([890, 890, 890, 890, 890, 890]) },
-  { id: "f6", nome: "Distribuidora Gelada", razaoSocial: "Gelada Distribuidora de Bebidas Ltda", cnpj: "27465839000107", categoria: "Mercadorias", frequencia: "semanal", dominio: "geladadistribuidora.com.br", historico: hist([4120.5, 3980.2, 4410.75, 4632.1, 4288.9, 5102.4]) },
-  { id: "f7", nome: "EmbalaSul", razaoSocial: "EmbalaSul Indústria de Embalagens Ltda", cnpj: "08374615000129", categoria: "Embalagens", frequencia: "quinzenal", dominio: "embalasul.ind.br", historico: hist([1540, 1388.6, 1620.3, 1702.85, 1655, 1810.4]) },
-  { id: "f8", nome: "Receita Federal — DAS", razaoSocial: "Simples Nacional — Documento de Arrecadação", cnpj: "00394460005887", categoria: "Impostos", frequencia: "mensal", dominio: "receita.fazenda.gov.br", diaChegadaEsperado: 10, historico: hist([2310.44, 2198.7, 2455.12, 2502.9, 2389.61, 2611.03]) },
-  { id: "f9", nome: "Moinho Santa Clara", razaoSocial: "Moinho Santa Clara Farinhas S.A.", cnpj: "51928374000163", categoria: "Mercadorias", frequencia: "quinzenal", dominio: "moinhosantaclara.com.br", historico: hist([3890, 3760, 4020, 4150, 4380, 4625]) },
-  { id: "f10", nome: "Laticínios Serra Azul", razaoSocial: "Serra Azul Laticínios Ltda", cnpj: "63829104000178", categoria: "Mercadorias", frequencia: "semanal", dominio: "serraazul.com.br", historico: hist([2240, 2310, 2180, 2405, 2290, 2510]) },
-  { id: "f11", nome: "Ultragaz", razaoSocial: "Companhia Ultragaz S.A.", cnpj: "61602199000112", categoria: "Gás", frequencia: "mensal", dominio: "ultragaz.com.br", diaChegadaEsperado: 12, historico: hist([620, 640, 655, 690, 702, 748]) },
-  { id: "f12", nome: "Stone Pagamentos", razaoSocial: "Stone Instituição de Pagamento S.A.", cnpj: "16501555000157", categoria: "Taxas e tarifas", frequencia: "mensal", dominio: "stone.com.br", diaChegadaEsperado: 4, historico: hist([129.9, 129.9, 129.9, 129.9, 129.9, 129.9]) },
-  { id: "f13", nome: "Limpa Já Higienização", razaoSocial: "Limpa Já Serviços de Higienização ME", cnpj: "29384756000190", categoria: "Manutenção", frequencia: "avulso", dominio: "limpaja.com.br", historico: hist([0, 480, 0, 0, 520, 0]) },
-  { id: "f14", nome: "Unimed Campinas", razaoSocial: "Unimed Campinas Cooperativa de Trabalho Médico", cnpj: "46124680000104", categoria: "Benefícios", frequencia: "mensal", dominio: "unimedcampinas.com.br", diaChegadaEsperado: 6, historico: hist([1840.6, 1840.6, 1840.6, 1840.6, 2075.3, 2075.3]) },
-  { id: "f15", nome: "Gráfica Rápida Central", razaoSocial: "Central Gráfica e Comunicação Visual Ltda", cnpj: "38475610000136", categoria: "Marketing", frequencia: "avulso", dominio: "graficacentral.com.br", historico: hist([0, 0, 350, 0, 0, 0]) },
-  { id: "f16", nome: "Hortifruti Bom Preço", razaoSocial: "Bom Preço Comércio de Hortifrutigranjeiros", cnpj: "42918375000184", categoria: "Mercadorias", frequencia: "semanal", dominio: "bompreco-hf.com.br", historico: hist([980, 1040, 1120, 1065, 1150, 1210]) },
+  { id: "f1", nome: "CPFL Paulista", razaoSocial: "Companhia Paulista de Força e Luz", cnpj: "33050196000199", categoria: "Energia", frequencia: "mensal", dominio: "cpfl.com.br", diaChegadaEsperado: 5, historico: hist([1182.4, 1240.9, 1311.37, 1298.1, 1402.55, 1487.32]) },
+  { id: "f2", nome: "Sabesp", razaoSocial: "Cia. de Saneamento Básico do Estado de SP", cnpj: "43776517000199", categoria: "Água", frequencia: "mensal", dominio: "sabesp.com.br", diaChegadaEsperado: 8, historico: hist([312.1, 298.44, 305.9, 321.07, 318.6, 334.18]) },
+  { id: "f3", nome: "Vivo Empresas", razaoSocial: "Telefônica Brasil S.A.", cnpj: "02558157000199", categoria: "Internet e telefone", frequencia: "mensal", dominio: "vivo.com.br", diaChegadaEsperado: 3, historico: hist([289.9, 289.9, 289.9, 289.9, 319.9, 319.9]) },
+  { id: "f4", nome: "Imobiliária Araújo", razaoSocial: "Araújo Administração de Imóveis Ltda", cnpj: "12874563000199", categoria: "Aluguel", frequencia: "mensal", dominio: "araujoimoveis.com.br", diaChegadaEsperado: 1, historico: hist([6800, 6800, 6800, 6800, 6800, 7140]) },
+  { id: "f5", nome: "Contábil Ribeiro", razaoSocial: "Ribeiro Assessoria Contábil S/S", cnpj: "19283746000199", categoria: "Contabilidade", frequencia: "mensal", dominio: "contabilribeiro.com.br", diaChegadaEsperado: 2, historico: hist([890, 890, 890, 890, 890, 890]) },
+  { id: "f6", nome: "Distribuidora Gelada", razaoSocial: "Gelada Distribuidora de Bebidas Ltda", cnpj: "27465839000199", categoria: "Mercadorias", frequencia: "semanal", dominio: "geladadistribuidora.com.br", historico: hist([4120.5, 3980.2, 4410.75, 4632.1, 4288.9, 5102.4]) },
+  { id: "f7", nome: "EmbalaSul", razaoSocial: "EmbalaSul Indústria de Embalagens Ltda", cnpj: "08374615000199", categoria: "Embalagens", frequencia: "quinzenal", dominio: "embalasul.ind.br", historico: hist([1540, 1388.6, 1620.3, 1702.85, 1655, 1810.4]) },
+  { id: "f8", nome: "Receita Federal — DAS", razaoSocial: "Simples Nacional — Documento de Arrecadação", cnpj: "00394460005899", categoria: "Impostos", frequencia: "mensal", dominio: "receita.fazenda.gov.br", diaChegadaEsperado: 10, historico: hist([2310.44, 2198.7, 2455.12, 2502.9, 2389.61, 2611.03]) },
+  { id: "f9", nome: "Moinho Santa Clara", razaoSocial: "Moinho Santa Clara Farinhas S.A.", cnpj: "51928374000199", categoria: "Mercadorias", frequencia: "quinzenal", dominio: "moinhosantaclara.com.br", historico: hist([3890, 3760, 4020, 4150, 4380, 4625]) },
+  { id: "f10", nome: "Laticínios Serra Azul", razaoSocial: "Serra Azul Laticínios Ltda", cnpj: "63829104000199", categoria: "Mercadorias", frequencia: "semanal", dominio: "serraazul.com.br", historico: hist([2240, 2310, 2180, 2405, 2290, 2510]) },
+  { id: "f11", nome: "Ultragaz", razaoSocial: "Companhia Ultragaz S.A.", cnpj: "61602199000199", categoria: "Gás", frequencia: "mensal", dominio: "ultragaz.com.br", diaChegadaEsperado: 12, historico: hist([620, 640, 655, 690, 702, 748]) },
+  { id: "f12", nome: "Stone Pagamentos", razaoSocial: "Stone Instituição de Pagamento S.A.", cnpj: "16501555000199", categoria: "Taxas e tarifas", frequencia: "mensal", dominio: "stone.com.br", diaChegadaEsperado: 4, historico: hist([129.9, 129.9, 129.9, 129.9, 129.9, 129.9]) },
+  { id: "f13", nome: "Limpa Já Higienização", razaoSocial: "Limpa Já Serviços de Higienização ME", cnpj: "29384756000199", categoria: "Manutenção", frequencia: "avulso", dominio: "limpaja.com.br", historico: hist([0, 480, 0, 0, 520, 0]) },
+  { id: "f14", nome: "Unimed Campinas", razaoSocial: "Unimed Campinas Cooperativa de Trabalho Médico", cnpj: "46124680000199", categoria: "Benefícios", frequencia: "mensal", dominio: "unimedcampinas.com.br", diaChegadaEsperado: 6, historico: hist([1840.6, 1840.6, 1840.6, 1840.6, 2075.3, 2075.3]) },
+  { id: "f15", nome: "Gráfica Rápida Central", razaoSocial: "Central Gráfica e Comunicação Visual Ltda", cnpj: "38475610000199", categoria: "Marketing", frequencia: "avulso", dominio: "graficacentral.com.br", historico: hist([0, 0, 350, 0, 0, 0]) },
+  { id: "f16", nome: "Hortifruti Bom Preço", razaoSocial: "Bom Preço Comércio de Hortifrutigranjeiros", cnpj: "42918375000199", categoria: "Mercadorias", frequencia: "semanal", dominio: "bompreco-hf.com.br", historico: hist([980, 1040, 1120, 1065, 1150, 1210]) },
 ];
 
 const BANCOS = ["341", "237", "001", "033", "104", "756"];
@@ -118,7 +118,8 @@ function montar(): Conta[] {
   const agora = new Date();
   return sementes.map((s, i) => {
     const id = `c${i + 1}`;
-    const forn = fornecedores.find((f) => f.id === s.f)!;
+    const forn = fornecedores.find((f) => f.id === s.f);
+    if (!forn) throw new Error(`Fornecedor desconhecido: ${s.f}`);
     const vencimento = addDias(hoje, s.dia);
     const capt = new Date(agora.getTime() - (s.captHorasAtras ?? 24 * (8 + (i % 6))) * 3600000);
     const captIso = `${toISO(capt)}T${String(capt.getHours()).padStart(2, "0")}:${String(capt.getMinutes()).padStart(2, "0")}`;
@@ -126,7 +127,7 @@ function montar(): Conta[] {
     if (!s.semBoleto) {
       // Duplicata reaproveita exatamente a linha do original.
       const original = s.dupDe ? montadas.find((c) => c.id === s.dupDe) : undefined;
-      linhaDigitavel = original?.linhaDigitavel ?? gerarLinhaDigitavel(BANCOS[i % BANCOS.length]!, digitos(25), vencimento, s.valor);
+      linhaDigitavel = original?.linhaDigitavel ?? gerarLinhaDigitavel((BANCOS[i % BANCOS.length] ?? "341"), digitos(25), vencimento, s.valor);
     }
     const eventos: Conta["eventos"] = [
       { tipo: "capturada", em: captIso, texto: `Capturada via ${({ email: "e-mail", whatsapp: "WhatsApp", telegram: "Telegram", upload: "upload manual" } as const)[s.canal]}` },
@@ -138,9 +139,10 @@ function montar(): Conta[] {
     const conta: Conta = {
       id,
       fornecedorId: s.f,
+      empresaId: ["c21","c22"].includes(id) ? "e2" : ["c19","c20"].includes(id) ? "e3" : "e1",
       descricao: s.desc,
       categoria: forn.categoria,
-      centroCusto: s.cc ?? CENTROS[i % 2]!,
+      centroCusto: s.cc ?? (CENTROS[i % 2] ?? "Loja"),
       canal: s.canal,
       remetente: s.remetente ?? forn.dominio,
       assunto: s.assunto ?? s.desc,
@@ -211,7 +213,7 @@ export const gastosMensais = ultimosMeses.map((mes, i) => {
     const cat = ["Mercadorias", "Aluguel", "Impostos"].includes(f.categoria) ? f.categoria : "Outros";
     porCat[cat] = (porCat[cat] ?? 0) + v;
   }
-  return { mes, ...porCat } as { mes: string } & Record<string, number>;
+  return { mes, mercadorias: porCat["Mercadorias"] ?? 0, aluguel: porCat["Aluguel"] ?? 0, impostos: porCat["Impostos"] ?? 0, outros: porCat["Outros"] ?? 0 };
 });
 
 export const pagamentosPontualidade = ultimosMeses.map((mes, i) => ({

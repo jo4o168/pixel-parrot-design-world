@@ -140,7 +140,7 @@
 @utility num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 @utility dash-sep {
@@ -161,3 +161,22 @@
 @utility animate-stamp {
   animation: stamp-hit 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
+
+:root { --shadow-paper: 0 2px 6px color-mix(in oklab, var(--foreground) 5%, transparent); }
+@layer base { * { letter-spacing: 0; } button, a, select { -webkit-tap-highlight-color: transparent; } }
+.cp-input { width: 100%; min-width: 0; height: 36px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 6px 10px; outline: none; }
+.cp-input:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.cp-label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted-foreground); }
+.cp-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.cp-table th { height: 40px; padding: 8px 12px; font-weight: 500; color: var(--muted-foreground); background: var(--background); border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; white-space: nowrap; }
+.cp-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+.cp-table tbody tr:last-child td { border-bottom: 0; }
+.cp-table tbody tr:hover { background: color-mix(in oklab, var(--muted) 40%, var(--card)); }
+.cp-table td.num, .cp-table th.num { text-align: right; white-space: nowrap; }
+.ruler-bar { height: var(--bar-height); min-height: 8px; }
+.chart-fill { width: var(--fill); }
+.doc-zoom { transform: scale(var(--zoom)); transform-origin: top center; }
+.week-bar { height: var(--bar-height); }
+.stat-value { font-size: 26px; font-weight: 500; line-height: 1.35; }
+@media (max-width: 640px) { .stat-value { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

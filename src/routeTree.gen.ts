@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendamentosRouteImport } from './routes/agendamentos'
+import { Route as CaixaDeEntradaRouteImport } from './routes/caixa-de-entrada'
+import { Route as CanaisRouteImport } from './routes/canais'
+import { Route as ContasRouteImport } from './routes/contas'
+import { Route as FornecedoresRouteImport } from './routes/fornecedores'
+import { Route as ContasIdRouteImport } from './routes/contas_.$id'
+import { Route as FornecedoresIdRouteImport } from './routes/fornecedores_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendamentosRoute = AgendamentosRouteImport.update({
+  id: '/agendamentos',
+  path: '/agendamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaixaDeEntradaRoute = CaixaDeEntradaRouteImport.update({
+  id: '/caixa-de-entrada',
+  path: '/caixa-de-entrada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanaisRoute = CanaisRouteImport.update({
+  id: '/canais',
+  path: '/canais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContasRoute = ContasRouteImport.update({
+  id: '/contas',
+  path: '/contas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FornecedoresRoute = FornecedoresRouteImport.update({
+  id: '/fornecedores',
+  path: '/fornecedores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContasIdRoute = ContasIdRouteImport.update({
+  id: '/contas_/$id',
+  path: '/contas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FornecedoresIdRoute = FornecedoresIdRouteImport.update({
+  id: '/fornecedores_/$id',
+  path: '/fornecedores/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/caixa-de-entrada': typeof CaixaDeEntradaRoute
+  '/canais': typeof CanaisRoute
+  '/contas': typeof ContasRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/contas/$id': typeof ContasIdRoute
+  '/fornecedores/$id': typeof FornecedoresIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/caixa-de-entrada': typeof CaixaDeEntradaRoute
+  '/canais': typeof CanaisRoute
+  '/contas': typeof ContasRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/contas/$id': typeof ContasIdRoute
+  '/fornecedores/$id': typeof FornecedoresIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/caixa-de-entrada': typeof CaixaDeEntradaRoute
+  '/canais': typeof CanaisRoute
+  '/contas': typeof ContasRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/contas_/$id': typeof ContasIdRoute
+  '/fornecedores_/$id': typeof FornecedoresIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agendamentos'
+    | '/caixa-de-entrada'
+    | '/canais'
+    | '/contas'
+    | '/fornecedores'
+    | '/contas/$id'
+    | '/fornecedores/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agendamentos'
+    | '/caixa-de-entrada'
+    | '/canais'
+    | '/contas'
+    | '/fornecedores'
+    | '/contas/$id'
+    | '/fornecedores/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/agendamentos'
+    | '/caixa-de-entrada'
+    | '/canais'
+    | '/contas'
+    | '/fornecedores'
+    | '/contas_/$id'
+    | '/fornecedores_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendamentosRoute: typeof AgendamentosRoute
+  CaixaDeEntradaRoute: typeof CaixaDeEntradaRoute
+  CanaisRoute: typeof CanaisRoute
+  ContasRoute: typeof ContasRoute
+  FornecedoresRoute: typeof FornecedoresRoute
+  ContasIdRoute: typeof ContasIdRoute
+  FornecedoresIdRoute: typeof FornecedoresIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agendamentos': {
+      id: '/agendamentos'
+      path: '/agendamentos'
+      fullPath: '/agendamentos'
+      preLoaderRoute: typeof AgendamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caixa-de-entrada': {
+      id: '/caixa-de-entrada'
+      path: '/caixa-de-entrada'
+      fullPath: '/caixa-de-entrada'
+      preLoaderRoute: typeof CaixaDeEntradaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canais': {
+      id: '/canais'
+      path: '/canais'
+      fullPath: '/canais'
+      preLoaderRoute: typeof CanaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contas': {
+      id: '/contas'
+      path: '/contas'
+      fullPath: '/contas'
+      preLoaderRoute: typeof ContasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fornecedores': {
+      id: '/fornecedores'
+      path: '/fornecedores'
+      fullPath: '/fornecedores'
+      preLoaderRoute: typeof FornecedoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contas_/$id': {
+      id: '/contas_/$id'
+      path: '/contas/$id'
+      fullPath: '/contas/$id'
+      preLoaderRoute: typeof ContasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fornecedores_/$id': {
+      id: '/fornecedores_/$id'
+      path: '/fornecedores/$id'
+      fullPath: '/fornecedores/$id'
+      preLoaderRoute: typeof FornecedoresIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendamentosRoute: AgendamentosRoute,
+  CaixaDeEntradaRoute: CaixaDeEntradaRoute,
+  CanaisRoute: CanaisRoute,
+  ContasRoute: ContasRoute,
+  FornecedoresRoute: FornecedoresRoute,
+  ContasIdRoute: ContasIdRoute,
+  FornecedoresIdRoute: FornecedoresIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

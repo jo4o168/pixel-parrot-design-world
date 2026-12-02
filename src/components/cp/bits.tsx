@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Send, Upload, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import type { Canal, Confianca, StatusExibicao } from "@/data/types";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const CANAL_NOME: Record<Canal, string> = { email: "E-mail", whatsapp: "WhatsApp", telegram: "Telegram", upload: "Upload" };
@@ -32,7 +33,7 @@ const STATUS: Record<StatusExibicao, { label: string; cls: string }> = {
 export function StatusBadge({ status }: { status: StatusExibicao }) {
   const s = STATUS[status];
   return (
-    <span className={cn("inline-flex items-center whitespace-nowrap rounded-sm border px-1.5 py-px text-[11px] font-medium uppercase tracking-wide", s.cls)}>
+    <span className={cn("inline-flex items-center whitespace-nowrap rounded-sm border px-1.5 py-px text-[11px] font-medium uppercase", s.cls)}>
       {s.label}
     </span>
   );
@@ -68,14 +69,14 @@ export function copiar(texto: string, msg: string) {
 
 export function CopyBtn({ texto, msg, label, className }: { texto: string; msg: string; label: string; className?: string }) {
   return (
-    <button
+    <Button variant="outline" size="sm"
       type="button"
       onClick={() => copiar(texto, msg)}
       className={cn("inline-flex items-center gap-1.5 rounded-sm border border-border bg-card px-2 py-1 text-xs hover:border-border-strong hover:bg-muted", className)}
     >
       <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -87,10 +88,10 @@ export function PaidStamp({ className, data }: { className?: string; data?: stri
         "animate-stamp pointer-events-none select-none rounded-[4px] border-[3px] border-primary px-4 py-1.5 text-center text-primary paper-grain",
         className,
       )}
-      style={{ mixBlendMode: "multiply" }}
+
     >
-      <div className="font-serif text-3xl font-bold tracking-[0.2em] leading-none">PAGO</div>
-      {data && <div className="num mt-1 border-t border-primary/60 pt-0.5 text-[10px] tracking-widest">{data}</div>}
+      <div className="font-serif text-3xl font-bold  leading-none">PAGO</div>
+      {data && <div className="num mt-1 border-t border-primary/60 pt-0.5 text-[10px] ">{data}</div>}
     </div>
   );
 }
@@ -99,7 +100,7 @@ export function PageHeader({ titulo, sub, children }: { titulo: string; sub?: st
   return (
     <div className="mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
       <div className="min-w-0">
-        <h1 className="font-serif text-[28px] font-medium leading-tight tracking-tight">{titulo}</h1>
+        <h1 className="font-serif text-[28px] font-medium leading-tight ">{titulo}</h1>
         {sub && <p className="mt-0.5 text-sm text-muted-foreground">{sub}</p>}
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2">{children}</div>
@@ -109,10 +110,10 @@ export function PageHeader({ titulo, sub, children }: { titulo: string; sub?: st
 
 export function Painel({ titulo, acao, children, className }: { titulo?: string; acao?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-md border border-border bg-card", className)}>
+    <section className={cn("border-y border-border bg-card", className)}>
       {titulo && (
         <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
-          <h2 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">{titulo}</h2>
+          <h2 className="text-[13px] font-semibold uppercaser text-muted-foreground">{titulo}</h2>
           {acao}
         </header>
       )}

@@ -1,6 +1,6 @@
 // Camada de dados em memória (mock). Para ligar ao banco depois, troque a
 // implementação destas funções mantendo as mesmas assinaturas.
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { addDias, diffDias, hojeISO } from "@/lib/format";
 import { canais, contasBancarias, contasIniciais, empresas, fornecedores, regrasIniciais } from "./mock";
 import type { Conta, RegraFiltro, StatusExibicao } from "./types";
@@ -26,7 +26,11 @@ const subscribe = (l: () => void) => {
 export function useEstado<T>(sel: (e: Estado) => T): T {
   return useSyncExternalStore(subscribe, () => sel(estado), () => sel(estado));
 }
-export const useContas = () => useEstado((e) => e.contas);
+export const useContas = () => {
+  const contas = useEstado((e) => e.contas);
+  const empresaId = useEstado((e) => e.empresaId);
+  return useMemo(() => contas.filter(c => (c.empresaId ?? "e1") === empresaId), [contas, empresaId]);
+};
 export const useRegras = () => useEstado((e) => e.regras);
 export const useEmpresaId = () => useEstado((e) => e.empresaId);
 
